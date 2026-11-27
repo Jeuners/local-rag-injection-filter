@@ -1,0 +1,6 @@
+index/
+.venv/
+__pycache__/
+*.npy
+index/*.jsonl
+canary.log

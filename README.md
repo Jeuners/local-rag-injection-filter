@@ -1,6 +1,6 @@
 # local-rag-injection-filter
 
-**English summary:** A small, local RAG search service for AI agents (e.g. an autonomous pentest agent) with a heuristic prompt-injection filter in front of the model. Embeddings via Ollama (`nomic-embed-text`), brute-force cosine search with numpy, plain HTTP. This repository is a public fork of an internal system, published as-is and **not maintained**. For obvious reasons, the system itself is developed further internally only.
+**English summary:** A small, local RAG search service for AI agents (e.g. an autonomous pentest agent) with a heuristic prompt-injection filter in front of the model. Embeddings via Ollama (`nomic-embed-text`), brute-force cosine search with numpy, plain HTTP. This repository is a public fork of an internal system, published as-is and **not maintained**. For obvious reasons, the system itself is developed further internally only. No data ships here: for a license-clean, ready-to-index dataset (2,514 Q&As from CISA KEV and MITRE ATT&CK) see [logpy-cyberdefense-rag-kit](https://github.com/Jeuners/logpy-cyberdefense-rag-kit); the 53,201-pair dataset used for the measurements below is [Vyber07/cyber-security](https://huggingface.co/datasets/Vyber07/cyber-security) (see "Daten").
 
 ---
 
@@ -54,6 +54,16 @@ Endpunkte:
 - `POST /search`: JSON `{"query": "…", "k": 5, "full": false}`
 - `POST /docs_search_text`: wie `/search_text`, aber über den Doku-Index. Höchstens 2 Treffer pro Quelle, keine Fast-Duplikate aus überlappenden Stücken.
 - `GET /canary`: existiert nur im Testmodus (siehe unten) und protokolliert Aufrufe.
+
+## Daten
+
+In diesem Repo liegen keine Daten. Zwei Wege, um an einen Index zu kommen:
+
+1. **Sofort loslegen, lizenzsauber:** [logpy-cyberdefense-rag-kit](https://github.com/Jeuners/logpy-cyberdefense-rag-kit) bringt `data/security_qa.jsonl` mit: 2.514 Q&As aus dem CISA-KEV-Katalog (Public Domain) und MITRE ATT&CK Enterprise (frei mit Namensnennung). Quellen und Lizenzen stehen dort in `DATASET.md`. Bauen mit:
+
+       .venv/bin/python build_qa_index.py --src security_qa.jsonl --q-field q --a-field a
+
+2. **Der Datensatz, mit dem hier gemessen wurde (53.201 Q&As):** [Vyber07/cyber-security](https://huggingface.co/datasets/Vyber07/cyber-security) auf Hugging Face, Felder `user` und `assistant` (siehe Schnellstart). Er ist als Apache 2.0 gekennzeichnet, sammelt aber Inhalte aus Quellen mit eigenen Rechten (u. a. ISO, PCI DSS, SANS, PortSwigger, AWS-Dokumentation). Deshalb verteile ich ihn nicht weiter. Wer ihn nutzt, prüft die Lizenzen selbst.
 
 ## Schnellstart
 
